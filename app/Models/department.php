@@ -11,8 +11,14 @@ class department extends Model
         'school_id',
 
     ];
+      public function schools(){
+        return $this->belongsTo(school::class);
+    }
     public function desicnation(){
         return $this->hasMany(desicnation::class);
+    }
+      public function employees(){
+        return $this->HasManyThrough(employee::class , desicnation::class);
     }
     public function department() {
         return $this->belongsTo(school::class);
